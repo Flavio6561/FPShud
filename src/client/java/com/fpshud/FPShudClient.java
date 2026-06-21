@@ -1,7 +1,6 @@
 package com.fpshud;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.*;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.Identifier;
@@ -137,10 +136,9 @@ public class FPShudClient implements ClientModInitializer {
             components[minPosition - 1] = beforeMin + String.format(("%." + minPrecision + "f"), minFps) + afterMin;
 
         StringBuilder fpsDisplay = new StringBuilder();
-        for (String component : components) {
+        for (String component : components)
             if (component != null)
                 fpsDisplay.append(component);
-        }
 
         return fpsDisplay.toString();
     }
@@ -154,19 +152,17 @@ public class FPShudClient implements ClientModInitializer {
 
     private static double calcMaxFps() {
         double max = mainFps;
-        for (double fps : maxFpsHistory) {
+        for (double fps : maxFpsHistory)
             if (fps > max)
                 max = fps;
-        }
         return max;
     }
 
     private static double calcMinFps() {
         double min = mainFps;
-        for (double fps : minFpsHistory) {
+        for (double fps : minFpsHistory)
             if (fps < min)
                 min = fps;
-        }
         return min;
     }
 

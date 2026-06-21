@@ -1,7 +1,8 @@
 package com.fpshud.modmenu;
 
 import com.fpshud.ConfigScreen;
-import com.terraformersmc.modmenu.api.*;
+import com.terraformersmc.modmenu.api.ConfigScreenFactory;
+import com.terraformersmc.modmenu.api.ModMenuApi;
 
 public class ModMenuIntegration implements ModMenuApi {
     @Override
