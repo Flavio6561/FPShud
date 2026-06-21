@@ -123,7 +123,7 @@ public class FPShudClient implements ClientModInitializer {
     }
 
     private static String getFullString() {
-        if (!toggleHUD || Minecraft.getInstance().gui.screen() != null) return "";
+        if (!toggleHUD || Minecraft.getInstance().screen != null) return "";
 
         String[] components = new String[4];
 
