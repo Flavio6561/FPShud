@@ -2,8 +2,8 @@ package com.fpshud;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -66,7 +66,8 @@ public class FPShudClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ConfigManager.loadConfig();
-        HudElementRegistry.addLast(Identifier.of("fpshud", "hud"), (context, tickCounter) -> context.drawText(MinecraftClient.getInstance().textRenderer, getFullString(), xPos, yPos, (0xff000000 | textColor & 0x00ffffff), shadow));
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("fpshud", "hud"), (context, _) ->
+                context.text(Minecraft.getInstance().font, getFullString(), xPos, yPos, (0xff000000 | textColor & 0x00ffffff), shadow));
         LOGGER.info("FPShud initialized");
     }
 
@@ -122,7 +123,7 @@ public class FPShudClient implements ClientModInitializer {
     }
 
     private static String getFullString() {
-        if (!toggleHUD || MinecraftClient.getInstance().currentScreen != null) return "";
+        if (!toggleHUD || Minecraft.getInstance().gui.screen() != null) return "";
 
         String[] components = new String[4];
 
