@@ -62,7 +62,7 @@ modrinth {
     changelog = "[Version ${project.version}](https://github.com/Flavio6561/FPShud/wiki/Version-changelogs)"
     uploadFile = jar
     versionType = "release"
-    gameVersions = ["26.3"]
+    gameVersions = ["26.4", "26.4.1"]
     loaders = ["fabric", "quilt"]
 
     dependencies {

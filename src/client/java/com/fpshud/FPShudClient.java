@@ -66,7 +66,7 @@ public class FPShudClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ConfigManager.loadConfig();
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("fpshud", "hud"), (context, _) ->
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("fpshud", "hud"), (context) ->
                 context.text(Minecraft.getInstance().font, getFullString(), xPos, yPos, (0xff000000 | textColor & 0x00ffffff), shadow));
         LOGGER.info("FPShud initialized");
     }
